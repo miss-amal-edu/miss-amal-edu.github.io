@@ -302,3 +302,5 @@ html, body {
   unicode-bidi: isolate;
 }
 .code-ltr { display: inline-block; margin-inline-end: 8px; color: var(--ink-2); font-size: 13.5px; }
+
+.inline-code, .code-ltr { margin-inline-end: 0; margin-left: 8px; }
