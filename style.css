@@ -241,3 +241,58 @@ html, body {
   font-size: 11px;
   line-height: 1;
 }
+
+.chapter {
+  margin: 26px 0 10px;
+  padding: 6px 0 6px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--teal);
+  border-bottom: 2px solid var(--teal);
+  display: inline-block;
+}
+
+.unit-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.btn-big {
+  display: block;
+  text-align: center;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+}
+.btn-big:hover { background: #0c574f; color: #fff; }
+
+.grade-card .name { font-size: 19px; }
+
+.soon { margin-top: 28px; }
+.soon-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.soon-list li {
+  padding: 8px 14px;
+  border: 1px dashed var(--hair);
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-size: 14px;
+  background: var(--card);
+}
+
+.credit { margin-top: 10px; font-size: 11.5px; color: #9b918a; }
