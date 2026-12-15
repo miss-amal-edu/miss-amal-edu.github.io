@@ -295,7 +295,7 @@ html, body {
   background: var(--card);
 }
 
-.credit { margin-top: 10px; font-size: 11.5px; color: #9b918a; }
+.credit { margin-top: 8px; font-size: 9.5px; color: #ada49d; letter-spacing: 0.2px; }
 
 .inline-code, .code, .code-ltr {
   direction: ltr;
