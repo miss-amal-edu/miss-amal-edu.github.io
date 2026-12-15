@@ -299,7 +299,7 @@ html, body {
 
 .inline-code, .code, .code-ltr {
   direction: ltr;
-  unicode-bidi: isolate;
+  unicode-bidi: bidi-override;
 }
 .code-ltr { display: inline-block; margin-inline-end: 8px; color: var(--ink-2); font-size: 13.5px; }
 
