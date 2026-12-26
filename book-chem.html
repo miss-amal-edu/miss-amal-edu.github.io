@@ -37,10 +37,12 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 
 /* ===== open book ===== */
 .book{
-  position:relative;display:grid;grid-template-columns:1fr 1fr;
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   background:linear-gradient(90deg,#6d4c2f,#8a6238 50%,#6d4c2f);
   border-radius:18px;padding:12px;
-  box-shadow:0 30px 60px #00000055, inset 0 2px 0 #ffffff33;
+  box-shadow:0 30px 60px #00000055, inset 0 2px 0 #ffffff33,
+    -5px 5px 0 -1px #e9dfc9, 5px 5px 0 -1px #e9dfc9,
+    -9px 10px 0 -3px #d9c9a8, 9px 10px 0 -3px #d9c9a8;
 }
 .book::after{ /* spine */
   content:"";position:absolute;top:12px;bottom:12px;left:50%;width:34px;transform:translateX(-50%);
@@ -48,7 +50,7 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
   pointer-events:none;z-index:3;border-radius:50%;
 }
 .page{
-  display:none;position:relative;background:
+  display:none;position:relative;min-width:0;background:
     repeating-linear-gradient(0deg,transparent 0 31px,#0e7c860d 31px 32px),
     linear-gradient(180deg,#fffef9,var(--paper));
   min-height:660px;padding:26px 30px 116px;overflow:hidden;
@@ -161,21 +163,78 @@ td:first-child{font-weight:800;color:var(--teal)}
 .page .counts .countBox{padding:9px 12px}
 .coverArt{max-height:230px;object-fit:cover}
 .objectives{margin:14px 0 0;padding-inline-start:22px;font-size:16.5px;line-height:1.95}
+/* The book stays open as a two-page spread at every width, phones included:
+   on narrow screens the type and controls shrink to fit each half-page. */
 @media (max-width:840px){
-  .book{grid-template-columns:1fr;padding:9px;border-radius:14px}
-  .book::after{display:none}
-  .page{min-height:560px;padding:22px 20px 108px;border-radius:10px!important}
-  .audioBtn{bottom:52px}
-  .grid2,.counts{grid-template-columns:1fr}
-  .nav .btn{min-width:104px;padding:11px 14px}
+  body{padding:10px 6px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .topbar{padding:0 2px 8px;gap:6px}
+  .brand{font-size:16px}
+  .brand small{font-size:11px}
+  .pill{font-size:12px;padding:5px 10px}
+  .progress{margin:0 2px 10px}
+  .book{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:7px;border-radius:13px}
+  .book::after{top:7px;bottom:7px;width:22px}
+  .page{min-height:540px;padding:16px 12px 96px}
+  .page.right{border-radius:4px 10px 10px 4px}
+  .page.left{border-radius:10px 4px 4px 10px}
+  .watermark{font-size:23px}
+  .pageno{bottom:10px;inset-inline-start:10px;font-size:11px}
+  .series{bottom:10px;inset-inline-end:10px;font-size:10px}
+  h1{font-size:23px}
+  h2{font-size:19px}
+  h3{font-size:15px}
+  p{font-size:13.5px;line-height:1.8;margin-bottom:9px}
+  .lead{font-size:14px}
+  .kicker{font-size:11px;padding:3px 9px;margin-bottom:9px}
+  .def,.warn{padding:11px 12px;margin:10px 0;border-radius:12px}
+  .golden{padding:13px 10px;margin:10px 0;border-radius:14px}
+  .golden .big{font-size:17px}
+  img.art{border-radius:11px}
+  .coverArt{max-height:110px}
+  .caption{font-size:12px}
+  ul.tidy{font-size:13.5px;line-height:1.85;padding-inline-start:17px}
+  .objectives{font-size:13px;line-height:1.8;padding-inline-start:17px}
+  .coverMeta{gap:5px;margin:10px 0}
+  .tag{font-size:11px;padding:1px 7px}
+  .eq{white-space:normal;overflow-wrap:anywhere}
+  .eqbox{font-size:17px;padding:12px 4px;margin:12px 0;border-radius:12px;overflow-wrap:anywhere}
+  .grid2,.counts{grid-template-columns:1fr;gap:9px;margin:10px 0}
+  .card{padding:11px 12px;border-radius:12px}
+  .card p{font-size:12.5px;line-height:1.75}
+  table{font-size:12.5px;margin:10px 0}
+  th,td{padding:6px 4px}
+  .steps{gap:9px;margin:10px 0}
+  .step{gap:9px;padding:11px 12px;border-radius:12px}
+  .step .n{flex-basis:30px;width:30px;height:30px;font-size:15px}
+  .step p{font-size:12.5px;line-height:1.75}
+  .stepbox{padding:12px;margin:10px 0;border-radius:12px}
+  .audioBtn{bottom:36px;inset-inline-start:10px;font-size:12px;padding:7px 10px;min-height:36px}
+  .btn{font-size:13.5px;padding:9px 14px}
+  .row{gap:7px;margin:10px 0}
+  .tabs{gap:5px;margin:9px 0}
+  .tab{font-size:12px;padding:5px 10px;min-height:34px}
+  .labEq{gap:1px;padding:12px 1px;margin:10px 0;border-radius:13px}
+  .species{gap:5px}
+  .coefCtl{gap:1px}
+  .coefCtl button{width:25px;height:25px;min-height:25px;font-size:15px;border-width:1.5px}
+  .coefCtl .val{min-width:15px;font-size:16px}
+  .species .formula{font-size:16px}
+  .op{font-size:14px}
+  .countBox{padding:9px 10px;border-radius:12px}
+  .countBox h3{font-size:13px}
+  .atomRow{font-size:12px;padding:4px 0}
+  .dot{width:10px;height:10px}
+  .verdict{font-size:13.5px;padding:11px 10px;margin:10px 0;border-radius:12px}
+  .gameScore{font-size:13px;padding:8px 10px}
+  .gameHint{font-size:12.5px;padding:9px 11px}
+  .q{padding:11px 12px;margin:10px 0;border-radius:12px}
+  .q .qt{font-size:13.5px;line-height:1.75;margin-bottom:8px}
+  .opt{font-size:13px;padding:8px 10px;min-height:38px;border-radius:10px}
+  .feedback{font-size:12.5px}
+  .score{font-size:17px;padding:12px 10px}
+  .nav{margin-top:12px}
+  .nav .btn{min-width:100px;padding:10px 14px;font-size:14.5px}
   .dotsNav{display:none}
-  p,.lead{font-size:16.5px}
-  .labEq{gap:2px;padding:14px 2px}
-  .coefCtl{gap:2px}
-  .coefCtl button{width:28px;height:28px;min-height:28px;font-size:16px}
-  .coefCtl .val{min-width:18px;font-size:19px}
-  .species .formula{font-size:19px}
-  .op{font-size:18px}
 }
 </style>
 </head>
@@ -451,7 +510,7 @@ var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
 var arabicNums = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
 function ar(n){ return String(n).split("").map(function(c){ return arabicNums[+c] || c; }).join(""); }
 var idx = 0;
-function perView(){ return window.innerWidth > 840 ? 2 : 1; }
+function perView(){ return 2; } /* always an open two-page spread, phone included */
 function maxIdx(){ var p = perView(); return Math.max(0, Math.ceil(pages.length / p) * p - p); }
 
 /* Miss Amal's own cleaned recordings, one part per topic:
@@ -525,6 +584,7 @@ pages.forEach(function(pg, i){
 var dotsNav = document.getElementById("dotsNav");
 function render(){
   var p = perView();
+  idx = idx - (idx % p);
   if (idx > maxIdx()) idx = maxIdx();
   pages.forEach(function(pg, i){ pg.classList.toggle("on", i >= idx && i < idx + p); });
   var last = Math.min(idx + p, pages.length);
