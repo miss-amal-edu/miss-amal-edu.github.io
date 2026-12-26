@@ -38,11 +38,18 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
 /* ===== open book ===== */
 .book{
   position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  height:clamp(560px,calc(100dvh - 196px),780px);
   background:linear-gradient(90deg,#6d4c2f,#8a6238 50%,#6d4c2f);
   border-radius:18px;padding:12px;
   box-shadow:0 30px 60px #00000055, inset 0 2px 0 #ffffff33,
     -5px 5px 0 -1px #e9dfc9, 5px 5px 0 -1px #e9dfc9,
     -9px 10px 0 -3px #d9c9a8, 9px 10px 0 -3px #d9c9a8;
+}
+.book::before{ /* stitching down the spine */
+  content:"";position:absolute;top:16px;bottom:16px;left:50%;width:3px;transform:translateX(-50%);
+  background:repeating-linear-gradient(180deg,#8a6a35aa 0 9px,transparent 9px 18px);
+  pointer-events:none;z-index:3;
 }
 .book::after{ /* spine */
   content:"";position:absolute;top:12px;bottom:12px;left:50%;width:34px;transform:translateX(-50%);
@@ -53,16 +60,28 @@ button{font-family:inherit;cursor:pointer;min-height:40px}
   display:none;position:relative;min-width:0;background:
     repeating-linear-gradient(0deg,transparent 0 31px,#0e7c860d 31px 32px),
     linear-gradient(180deg,#fffef9,var(--paper));
-  min-height:660px;padding:26px 30px 116px;overflow:hidden;
+  min-height:0;height:100%;padding:0;overflow:hidden;
 }
+.pageScroll{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:26px 30px 108px;
+  scrollbar-width:thin;scrollbar-color:#c9ae72 transparent}
+.pageScroll::-webkit-scrollbar{width:4px}
+.pageScroll::-webkit-scrollbar-thumb{background:#c9ae72;border-radius:99px}
+.pageFoot{position:absolute;bottom:0;inset-inline:0;z-index:4;display:flex;align-items:center;
+  justify-content:space-between;gap:8px;padding:26px 20px 14px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,#fffdf6 42%)}
+.page.left .pageFoot{flex-direction:row-reverse}
+.pageFoot .audioBtn{pointer-events:auto}
+.pageMeta{display:flex;flex-direction:column;gap:1px;text-align:center}
 .page.on{display:block;animation:flip .45s ease}
-.page.right{border-radius:6px 14px 14px 6px;box-shadow:inset -18px 0 24px -18px #00000030}
-.page.left{border-radius:14px 6px 6px 14px;box-shadow:inset 18px 0 24px -18px #00000030}
+.page.right{border-radius:6px 14px 14px 6px;box-shadow:inset 26px 0 30px -22px #5b463280}
+.page.left{border-radius:14px 6px 6px 14px;box-shadow:inset -26px 0 30px -22px #5b463280;
+  background:repeating-linear-gradient(0deg,transparent 0 31px,#0e7c860d 31px 32px),
+    linear-gradient(180deg,#fffaf0,#fdf3dc)}
 @keyframes flip{from{opacity:0;transform:rotateY(4deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.page.on{animation:none}.progress i{transition:none}}
 .watermark{position:absolute;inset:auto 6px 44% auto;transform:rotate(-24deg);font-family:"Cairo",sans-serif;font-weight:900;font-size:44px;color:#0b4f570a;pointer-events:none;white-space:nowrap}
-.pageno{position:absolute;bottom:16px;inset-inline-start:22px;color:var(--muted);font-weight:800;font-size:13px}
-.series{position:absolute;bottom:16px;inset-inline-end:22px;color:#b08a4f;font-weight:800;font-size:12.5px}
+.pageno{color:var(--muted);font-weight:800;font-size:13px}
+.series{color:#b08a4f;font-weight:800;font-size:12.5px}
 h1,h2,h3{font-family:"Cairo",sans-serif;line-height:1.35;margin:0 0 10px;color:var(--teal)}
 h1{font-size:clamp(30px,4.6vw,46px);font-weight:900}
 h2{font-size:clamp(23px,3.2vw,31px);font-weight:900}
@@ -100,7 +119,7 @@ td:first-child{font-weight:800;color:var(--teal)}
 .step p{margin:0;font-size:16.5px}
 .step b{color:var(--teal)}
 .audioBtn{
-  position:absolute;bottom:44px;inset-inline-start:22px;z-index:4;
+  position:static;flex:none;
   background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff;border:none;border-radius:999px;
   padding:9px 18px;font-weight:800;font-size:15px;box-shadow:0 6px 16px #0b4f5740;
   display:inline-flex;align-items:center;gap:8px;
@@ -172,19 +191,29 @@ td:first-child{font-weight:800;color:var(--teal)}
   .brand small{font-size:11px}
   .pill{font-size:12px;padding:5px 10px}
   .progress{margin:0 2px 10px}
-  .book{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:7px;border-radius:13px}
-  .book::after{top:7px;bottom:7px;width:22px}
-  .page{min-height:540px;padding:16px 12px 96px}
+  .book{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:7px;border-radius:13px;
+    height:calc(100dvh - 160px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    min-height:460px;max-height:700px}
+  .book::after{top:7px;bottom:7px;width:26px}
+  .book::before{top:10px;bottom:10px}
+  .page{min-height:0;height:100%;padding:0}
+  .pageScroll{padding:15px 12px 108px}
+  .page.right .pageScroll{padding-inline-end:16px}
+  .page.left .pageScroll{padding-inline-start:16px}
+  .pageFoot,.page.left .pageFoot{flex-direction:column;align-items:stretch;gap:6px;padding:20px 10px 10px}
+  .pageMeta{order:-1;align-items:center}
+  .pageFoot .audioBtn{justify-content:center}
   .page.right{border-radius:4px 10px 10px 4px}
   .page.left{border-radius:10px 4px 4px 10px}
   .watermark{font-size:23px}
-  .pageno{bottom:10px;inset-inline-start:10px;font-size:11px}
-  .series{bottom:10px;inset-inline-end:10px;font-size:10px}
-  h1{font-size:23px}
-  h2{font-size:19px}
-  h3{font-size:15px}
-  p{font-size:13.5px;line-height:1.8;margin-bottom:9px}
-  .lead{font-size:14px}
+  .pageno{font-size:11.5px;white-space:nowrap;background:#fff8e6cc;border-radius:99px;padding:2px 8px}
+  .series{display:none}
+  .pageMeta{flex:none}
+  h1{font-size:24px}
+  h2{font-size:20px}
+  h3{font-size:15.5px}
+  p{font-size:14px;line-height:1.85;margin-bottom:9px}
+  .lead{font-size:14.5px}
   .kicker{font-size:11px;padding:3px 9px;margin-bottom:9px}
   .def,.warn{padding:11px 12px;margin:10px 0;border-radius:12px}
   .golden{padding:13px 10px;margin:10px 0;border-radius:14px}
@@ -208,7 +237,7 @@ td:first-child{font-weight:800;color:var(--teal)}
   .step .n{flex-basis:30px;width:30px;height:30px;font-size:15px}
   .step p{font-size:12.5px;line-height:1.75}
   .stepbox{padding:12px;margin:10px 0;border-radius:12px}
-  .audioBtn{bottom:36px;inset-inline-start:10px;font-size:12px;padding:7px 10px;min-height:36px}
+  .audioBtn{font-size:11.5px;padding:7px 9px;min-height:38px;white-space:nowrap}
   .btn{font-size:13.5px;padding:9px 14px}
   .row{gap:7px;margin:10px 0}
   .tabs{gap:5px;margin:9px 0}
@@ -557,9 +586,14 @@ function stopAudio(){
 }
 pages.forEach(function(pg, i){
   pg.classList.add(i % 2 === 0 ? "right" : "left");
-  var wm = document.createElement("div"); wm.className = "watermark"; wm.textContent = "ميس أمل عيد"; pg.appendChild(wm);
-  var no = document.createElement("div"); no.className = "pageno"; no.textContent = "صفحة " + ar(i + 1); pg.appendChild(no);
-  var sr = document.createElement("div"); sr.className = "series"; sr.textContent = "سلسلة ميس أمل التعليمية"; pg.appendChild(sr);
+  var sc = document.createElement("div"); sc.className = "pageScroll";
+  while (pg.firstChild) sc.appendChild(pg.firstChild);
+  pg.appendChild(sc);
+  var wm = document.createElement("div"); wm.className = "watermark"; wm.textContent = "ميس أمل عيد"; sc.appendChild(wm);
+  var foot = document.createElement("div"); foot.className = "pageFoot"; pg.appendChild(foot);
+  var meta = document.createElement("div"); meta.className = "pageMeta";
+  var no = document.createElement("div"); no.className = "pageno"; no.textContent = "صفحة " + ar(i + 1); meta.appendChild(no);
+  var sr = document.createElement("div"); sr.className = "series"; sr.textContent = "سلسلة ميس أمل التعليمية"; meta.appendChild(sr);
   var b = document.createElement("button");
   b.type = "button"; b.className = "audioBtn";
   b.innerHTML = "▶ اسمع شرح ميس أمل";
@@ -578,7 +612,8 @@ pages.forEach(function(pg, i){
       toast("الصوت مش متاح دلوقتي، جرب تضغط الزر تاني.");
     });
   });
-  pg.appendChild(b);
+  foot.appendChild(b);
+  foot.appendChild(meta);
 });
 
 var dotsNav = document.getElementById("dotsNav");
@@ -586,7 +621,11 @@ function render(){
   var p = perView();
   idx = idx - (idx % p);
   if (idx > maxIdx()) idx = maxIdx();
-  pages.forEach(function(pg, i){ pg.classList.toggle("on", i >= idx && i < idx + p); });
+  pages.forEach(function(pg, i){
+    var on = i >= idx && i < idx + p;
+    pg.classList.toggle("on", on);
+    if (on) { var sc = pg.querySelector(".pageScroll"); if (sc) sc.scrollTop = 0; }
+  });
   var last = Math.min(idx + p, pages.length);
   document.getElementById("pageLabel").textContent =
     p === 2 && last > idx + 1 ? "صفحتا " + ar(idx + 1) + " و" + ar(last) + " من " + ar(pages.length)
@@ -617,6 +656,19 @@ document.addEventListener("keydown", function(e){
   if (e.key === "ArrowLeft") document.getElementById("nextBtn").click();
   if (e.key === "ArrowRight") document.getElementById("prevBtn").click();
 });
+var touchX = null, touchY = null;
+document.getElementById("book").addEventListener("touchstart", function(e){
+  touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+}, {passive:true});
+document.getElementById("book").addEventListener("touchend", function(e){
+  if (touchX === null) return;
+  var dx = e.changedTouches[0].clientX - touchX;
+  var dy = e.changedTouches[0].clientY - touchY;
+  touchX = touchY = null;
+  if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+  if (dx > 0) document.getElementById("nextBtn").click();
+  else document.getElementById("prevBtn").click();
+}, {passive:true});
 var resizeT = null;
 window.addEventListener("resize", function(){ clearTimeout(resizeT); resizeT = setTimeout(render, 150); });
 
