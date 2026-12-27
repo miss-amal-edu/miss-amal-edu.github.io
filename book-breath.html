@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>العلاقة بين التنفس والبناء الضوئي — ميس أمل عيد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#17352b; --muted:#4c6a5f; --green:#1d9e6c; --deep:#0e6b4a;
+  --sky:#2aa9e0; --sun:#ffb020; --co2:#e2703a; --paper:#fffdf4; --paper2:#fdf6e0;
+  --line:#e7dcbc; --bad:#d64545; --good:#15935f;
+}
+html,body{height:100%}
+body{margin:0;font-family:"Cairo",system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,#0b4f3a,#0e6b4a 45%,#12805c);
+  display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;min-height:36px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 14px 4px;color:#eafff4}
+.topbar .brand{font-weight:800;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .grade{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.stage{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;padding:6px 8px 2px}
+.book{position:relative;width:min(980px,100%);display:flex;border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.35);overflow:hidden;background:var(--paper)}
+.book::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:34px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,70,20,.20) 42%,rgba(90,70,20,.34) 50%,rgba(90,70,20,.20) 58%,transparent);
+  pointer-events:none;z-index:5}
+.page{flex:1 1 50%;min-width:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:16px 16px 12px;position:relative;scrollbar-width:thin}
+.page.right{background:linear-gradient(270deg,var(--paper) 88%,#f3e9c8)}
+.page.left{background:linear-gradient(90deg,var(--paper2) 88%,#f0e3ba)}
+.scrollhint{position:sticky;bottom:22px;z-index:4;display:none;width:fit-content;margin:6px auto 0;
+  background:var(--deep);color:#fff;font-size:11.5px;font-weight:800;padding:3px 12px;border-radius:999px;
+  box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none}
+.scrollhint.show{display:block;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+.pagenum{position:sticky;bottom:0;text-align:center;font-size:11px;color:#9a8a5a;font-weight:700;
+  padding-top:8px;background:linear-gradient(transparent,var(--paper) 40%)}
+.left .pagenum{background:linear-gradient(transparent,var(--paper2) 40%)}
+.spread{display:none;flex:1;min-width:0}
+.spread.on{display:flex;animation:turn .35s ease}
+@keyframes turn{from{opacity:.25;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.spread.on{animation:none}*{transition:none!important}}
+h1{font-size:clamp(21px,4.6vw,34px);line-height:1.35;margin:6px 0;font-weight:900;color:var(--deep)}
+h2{font-size:clamp(17px,3.4vw,24px);margin:2px 0 8px;font-weight:900;color:var(--deep);line-height:1.4}
+h3{font-size:15px;margin:12px 0 6px;font-weight:800;color:var(--deep)}
+p,li{font-size:clamp(13px,2.6vw,16px);line-height:1.85;margin:6px 0}
+ul{margin:4px 0;padding-inline-start:20px}
+.kicker{display:inline-block;background:#e2f5ea;color:var(--deep);font-weight:800;font-size:12px;
+  padding:2px 10px;border-radius:999px;border:1px solid #bfe6d2}
+.voice{display:flex;align-items:center;gap:8px;width:100%;margin:12px 0 4px;padding:9px 12px;
+  border:2px dashed #b9d9c8;border-radius:14px;background:#f2fbf5;color:var(--deep);
+  font-weight:800;font-size:14px;text-align:right}
+.voice .ic{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;
+  display:grid;place-items:center;font-size:16px}
+.voice small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+.voice.shake{animation:shk .3s}
+@keyframes shk{25%{transform:translateX(3px)}75%{transform:translateX(-3px)}}
+.callout{background:#eef8ff;border:1.5px solid #c4e5f7;border-radius:14px;padding:10px 12px;margin:10px 0}
+.callout.warm{background:#fff6e0;border-color:#f2dd9e}
+.callout b{color:var(--deep)}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;margin:10px 0;font-weight:800;font-size:14px}
+.eq span{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:4px 10px}
+.eq .arr{background:none;border:none;color:var(--green);font-size:18px;padding:0}
+.eq .o2{color:#0b7ea8}.eq .co2{color:var(--co2)}
+.scene{border-radius:16px;overflow:hidden;border:1.5px solid var(--line);margin:8px 0;background:#dff3ff}
+.scene svg{display:block;width:100%;height:auto}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.controls button{flex:1;padding:9px 8px;border-radius:12px;border:2px solid var(--deep);
+  background:#fff;color:var(--deep);font-weight:800;font-size:14px}
+.controls button.sel{background:var(--deep);color:#fff}
+.controls button.sunb{border-color:#d98a00;color:#9a5f00}
+.controls button.sunb.sel{background:var(--sun);color:#5a3a00;border-color:#d98a00}
+.controls button.nightb{border-color:#33406e;color:#33406e}
+.controls button.nightb.sel{background:#33406e;color:#fff}
+.feedback{min-height:52px;background:#f2fbf5;border:1.5px solid #cde9da;border-radius:14px;
+  padding:9px 12px;font-size:14px;line-height:1.8;font-weight:600}
+.feedback b{color:var(--deep)}
+input[type=range]{width:100%;height:36px;accent-color:var(--sun)}
+.bar-row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px;font-weight:800}
+.bar-row .lbl{flex:0 0 74px}
+.bar{flex:1;height:16px;background:#eee5c8;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;transition:width .35s ease}
+.bar.food i{background:linear-gradient(90deg,#57c785,#1d9e6c)}
+.bar.oxy i{background:linear-gradient(90deg,#6fd3f2,#2aa9e0)}
+.bar-val{flex:0 0 40px;text-align:left;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,2.5vw,14.5px);margin:8px 0}
+th,td{border:1.5px solid var(--line);padding:7px 8px;line-height:1.6;vertical-align:top}
+th{background:#e2f5ea;color:var(--deep);font-weight:800}
+td:first-child{font-weight:800;background:#fbf7e6;white-space:nowrap}
+.cover-art{margin:4px 0}
+.byline{text-align:center;margin-top:14px}
+.byline .name{font-size:20px;font-weight:900;color:var(--deep)}
+.byline .series{font-size:13px;color:var(--muted);font-weight:700}
+.goals li::marker{color:var(--green)}
+/* quiz */
+.q{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px;margin:0 0 12px}
+.q .qt{font-weight:800;font-size:15px;line-height:1.8;margin:0 0 8px}
+.q .src{font-size:11px;color:#9a8a5a;font-weight:700}
+.opts{display:grid;gap:7px}
+.opts button{text-align:right;padding:9px 12px;border-radius:12px;border:2px solid #ddd2ab;
+  background:#fffdf4;font-size:14px;font-weight:700;color:var(--ink);line-height:1.6}
+.opts button.right{background:#dff5e8;border-color:var(--good);color:#0b5c3a}
+.opts button.wrong{background:#fde3e3;border-color:var(--bad);color:#8c1f1f}
+.opts button:disabled{cursor:default;opacity:.92}
+.q .why{display:none;margin-top:9px;font-size:13.5px;line-height:1.8;background:#f2fbf5;
+  border-radius:10px;padding:8px 10px;font-weight:600}
+.q.done .why{display:block}
+.score{text-align:center;background:#e2f5ea;border:2px solid #bfe6d2;border-radius:16px;padding:14px;margin:6px 0 12px}
+.score .big{font-size:30px;font-weight:900;color:var(--deep)}
+.score button{margin-top:8px;padding:9px 22px;border:none;border-radius:999px;background:var(--deep);
+  color:#fff;font-weight:800;font-size:15px}
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px 10px}
+.nav .arrow{display:flex;align-items:center;gap:6px;padding:10px 18px;border:none;border-radius:999px;
+  background:#fff;color:var(--deep);font-weight:900;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.nav .arrow:disabled{opacity:.35;box-shadow:none}
+.dots{display:flex;gap:2px;align-items:center}
+.dots button{width:26px;height:36px;border:none;background:none;display:grid;place-items:center;padding:0}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);display:block}
+.dots button.on i{background:var(--sun);width:13px;height:13px}
+.spread-label{color:#dff5e8;font-size:12px;font-weight:700;text-align:center}
+@media (max-width:560px){
+  .page{padding:11px 10px 8px}
+  .nav{padding:4px 8px 8px;gap:4px}
+  .nav .arrow{padding:8px 11px;font-size:13.5px;white-space:nowrap}
+  .bar-row .lbl{flex-basis:60px}
+  p,li{font-size:12.5px;line-height:1.65}
+  h2{font-size:16px;margin-bottom:5px}
+  h3{font-size:13.5px;margin:8px 0 4px}
+  .callout{padding:8px 9px;margin:7px 0}
+  .voice{padding:7px 9px;font-size:13px;margin-top:8px}
+  .voice .ic{width:30px;height:30px}
+  .byline{margin-top:8px}
+  .byline .name{font-size:17px}
+  .feedback{font-size:13px;line-height:1.65;min-height:44px}
+  .controls button{font-size:13px;padding:8px 5px}
+  th,td{padding:5px 6px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">سلسلة ميس أمل التعليمية</div>
+  <div class="grade">علوم · الصف السادس الابتدائي</div>
+</header>
+
+<main class="stage"><div class="book" id="book">
+
+<!-- ===== الفتحة 1: غلاف + مقدمة ===== -->
+<section class="spread on" data-title="الغلاف والمقدمة">
+  <article class="page right">
+    <span class="kicker">كتاب تفاعلي</span>
+    <h1>العلاقة بين التنفس والبناء الضوئي</h1>
+    <div class="scene cover-art" aria-hidden="true">
+      <svg viewBox="0 0 320 190">
+        <rect width="320" height="190" fill="#cdeffb"/>
+        <circle cx="52" cy="42" r="24" fill="#ffb020"/><circle cx="52" cy="42" r="34" fill="#ffb020" opacity=".25"/>
+        <ellipse cx="250" cy="36" rx="42" ry="14" fill="#fff" opacity=".9"/>
+        <rect y="152" width="320" height="38" fill="#7cc98f"/>
+        <!-- plant -->
+        <path d="M105 152 C105 120 104 105 100 88" stroke="#0e6b4a" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M102 112 C78 112 64 98 62 78 C84 78 100 90 102 112Z" fill="#1d9e6c"/>
+        <path d="M103 100 C126 100 140 86 142 66 C120 66 105 78 103 100Z" fill="#2fbf82"/>
+        <path d="M101 88 C92 66 96 50 104 40 C114 52 114 72 101 88Z" fill="#15935f"/>
+        <!-- kid -->
+        <circle cx="222" cy="84" r="17" fill="#f2c49b"/>
+        <path d="M205 82 a17 17 0 0 1 34 0 l0 -6 a17 12 0 0 0 -34 0Z" fill="#4a3220"/>
+        <path d="M204 152 L208 104 Q222 96 236 104 L240 152Z" fill="#2aa9e0"/>
+        <path d="M208 112 L188 130 M236 112 L254 96" stroke="#f2c49b" stroke-width="9" stroke-linecap="round"/>
+        <!-- gas bubbles -->
+        <g font-family="Cairo,sans-serif" font-weight="800" font-size="12">
+          <circle cx="160" cy="70" r="15" fill="#bfe9fb" stroke="#2aa9e0" stroke-width="2"/>
+          <text x="160" y="75" text-anchor="middle" fill="#0b7ea8">O₂</text>
+          <circle cx="168" cy="118" r="17" fill="#ffe3d3" stroke="#e2703a" stroke-width="2"/>
+          <text x="168" y="123" text-anchor="middle" fill="#c2531f">CO₂</text>
+        </g>
+        <path d="M146 84 Q158 96 166 104 M182 104 Q196 92 204 88" stroke="#0b7ea8" stroke-width="2.5" fill="none" stroke-dasharray="4 4"/>
+      </svg>
+    </div>
+    <p style="text-align:center;font-weight:700">النبات والإنسان بيبدّلوا الغازات مع بعض طول الوقت… تعالوا نكتشف إزاي!</p>
+    <div class="byline">
+      <div class="name">ميس أمل عيد</div>
+      <div class="series">سلسلة ميس أمل التعليمية</div>
+    </div>
+    <div class="pagenum">١</div>
+  </article>
+  <article class="page left">
+    <h2>أهلًا بيكم يا أبطال سنة ستة 👋</h2>
+    <p>إحنا بنتنفس ونطلّع <b>ثاني أكسيد الكربون</b>، والنبات بياخده ويصنع بيه غذاءه، ويطلّع لنا <b>الأكسجين</b> اللي بنتنفسه.</p>
+    <p>يعني العمليتين <b>مرتبطين ببعض</b> وكل واحدة بتكمّل التانية.</p>
+    <h3>في الكتاب ده هنتعلم:</h3>
+    <ul class="goals">
+      <li>إزاي بيحصل التنفس عند الإنسان؟</li>
+      <li>إزاي النبات بيصنع غذاءه بالبناء الضوئي؟</li>
+      <li>إيه الفرق بين العمليتين؟ وإيه العلاقة بينهم؟</li>
+      <li>النبات بيتنفس بالنهار بس ولا بالليل كمان؟</li>
+    </ul>
+    <div class="callout warm"><b>جرّب بنفسك:</b> هتلاقي تجارب تفاعلية تلعبها بإيدك، وفي الآخر ١٠ أسئلة تدريب بتصحيح فوري.</div>
+    <button class="voice" data-voice="١"><span class="ic">▶</span><span>اسمع شرح ميس أمل — الجزء ١<small>اضغط واسمع الشرح بصوت ميس أمل</small></span></button>
+    <div class="pagenum">٢</div>
+  </article>
+</section>
+
+<!-- ===== الفتحة 2: التنفس + محاكاة ===== -->
+<section class="spread" data-title="التنفس">
+  <article class="page right">
+    <span class="kicker">أولًا: التنفس</span>
+    <h2>إحنا بنتنفس ليه؟</h2>
+    <p>جسمنا محتاج <b>طاقة</b> عشان نتحرك ونلعب ونفكر. الطاقة دي بتطلع من الغذاء، بس بشرط وجود <b>الأكسجين</b>.</p>
+    <p>عملية <b>التنفس</b> هي اللي بتدخّل الأكسجين لجسمنا وتطلّع غاز ثاني أكسيد الكربون.</p>
+    <div class="eq"><span>غذاء</span><span class="arr">+</span><span class="o2">أكسجين</span><span class="arr">←</span><span>طاقة</span><span class="arr">+</span><span class="co2">ثاني أكسيد الكربون</span></div>
+    <h3>رحلة الهواء جوه جسمنا</h3>
+    <ul>
+      <li><b>الشهيق:</b> الهواء يدخل من الأنف، يمر بالقصبة الهوائية، ويوصل للرئتين.</li>
+      <li>في <b>الحويصلات الهوائية</b> بيحصل تبادل الغازات: الأكسجين يعدّي للدم، وثاني أكسيد الكربون يخرج من الدم للهواء.</li>
+      <li><b>الزفير:</b> نطلّع الهواء المحمّل بثاني أكسيد الكربون برّه الجسم.</li>
+    </ul>
+    <div class="callout"><b>افتكر:</b> هواء الزفير فيه ثاني أكسيد كربون أكتر وأكسجين أقل من هواء الشهيق، وعشان كده بيعكّر ماء الجير.</div>
+    <div class="pagenum">٣</div>
+  </article>
+  <article class="page left">
+    <h2>جرّب بنفسك: شهيق وزفير 🫁</h2>
+    <div class="scene">
+      <svg viewBox="0 0 300 210" id="lungSvg" role="img" aria-label="رسم للرئتين">
+        <rect width="300" height="210" fill="#eaf7ff"/>
+        <path d="M150 18 L150 66" stroke="#8a6d4f" stroke-width="12" stroke-linecap="round"/>
+        <path d="M150 66 L118 92 M150 66 L182 92" stroke="#8a6d4f" stroke-width="9" stroke-linecap="round"/>
+        <g id="lungs" style="transform-origin:150px 120px;transition:transform .8s ease">
+          <path d="M118 88 C84 92 66 122 70 162 C72 182 88 192 108 188 C126 184 132 168 130 140 L128 104 C127 92 124 87 118 88Z" fill="#f49ac1" stroke="#d96a9b" stroke-width="3"/>
+          <path d="M182 88 C216 92 234 122 230 162 C228 182 212 192 192 188 C174 184 168 168 170 140 L172 104 C173 92 176 87 182 88Z" fill="#f49ac1" stroke="#d96a9b" stroke-width="3"/>
+        </g>
+        <g id="breathBubbles" font-family="Cairo,sans-serif" font-weight="800" font-size="13"></g>
+        <text id="breathLabel" x="150" y="205" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="14" fill="#0e6b4a">اضغط «شهيق» وشوف اللي هيحصل</text>
+      </svg>
+    </div>
+    <div class="controls">
+      <button id="btnInhale">🌬️ شهيق: دخّل الهواء</button>
+      <button id="btnExhale">💨 زفير: طلّع الهواء</button>
+    </div>
+    <div class="feedback" id="breathFb">الرئتين مستنيين… اضغط زر <b>شهيق</b> الأول.</div>
+    <button class="voice" data-voice="٢"><span class="ic">▶</span><span>اسمع شرح ميس أمل — الجزء ٢<small>اضغط واسمع الشرح بصوت ميس أمل</small></span></button>
+    <div class="pagenum">٤</div>
+  </article>
+</section>
+
+<!-- ===== الفتحة 3: البناء الضوئي + مؤشر الشمس ===== -->
+<section class="spread" data-title="البناء الضوئي">
+  <article class="page right">
+    <span class="kicker">ثانيًا: البناء الضوئي</span>
+    <h2>النبات بيصنع غذاءه بنفسه 🌱</h2>
+    <p>النبات الأخضر مش بياكل زينا، هو <b>بيصنع غذاءه</b> في عملية اسمها <b>البناء الضوئي</b>، وبتحصل في الأوراق الخضراء.</p>
+    <h3>النبات محتاج إيه؟</h3>
+    <ul>
+      <li>☀️ <b>ضوء الشمس</b></li>
+      <li>💧 <b>الماء</b> اللي بيمتصه الجذر من التربة</li>
+      <li>🌫️ <b>ثاني أكسيد الكربون</b> من الهواء، وبيدخل من فتحات صغيرة في الورقة اسمها <b>الثغور</b></li>
+    </ul>
+    <div class="eq"><span class="co2">ثاني أكسيد الكربون</span><span class="arr">+</span><span>ماء</span><span class="arr">←</span><span>غذاء (نشا)</span><span class="arr">+</span><span class="o2">أكسجين</span></div>
+    <div class="callout"><b>دليل النشا:</b> لو حطينا محلول اليود على ورقة فيها نشا، لونه بيتحول <b>للأزرق الداكن</b>.</div>
+    <div class="pagenum">٥</div>
+  </article>
+  <article class="page left">
+    <h2>جرّب بنفسك: حرّك الشمس ☀️</h2>
+    <div class="scene">
+      <svg viewBox="0 0 300 180" role="img" aria-label="نبات تحت الشمس">
+        <rect id="skyRect" width="300" height="180" fill="#1c2a52"/>
+        <g id="sunG" opacity="0">
+          <circle cx="52" cy="42" r="22" fill="#ffb020"/><circle cx="52" cy="42" r="32" fill="#ffb020" opacity=".3"/>
+        </g>
+        <g id="starsG" fill="#fff">
+          <circle cx="40" cy="30" r="2.4"/><circle cx="90" cy="18" r="2"/><circle cx="240" cy="26" r="2.4"/>
+          <circle cx="272" cy="52" r="2"/><circle cx="200" cy="14" r="1.8"/><circle cx="130" cy="34" r="1.8"/>
+          <path d="M258 22 a15 15 0 1 0 10 26 a12 12 0 1 1 -10 -26Z" fill="#f5eeda"/>
+        </g>
+        <rect y="146" width="300" height="34" fill="#5d8a5a"/>
+        <path d="M150 150 C150 118 149 104 145 88" stroke="#0e6b4a" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M148 116 C122 116 107 101 105 80 C129 80 146 93 148 116Z" fill="#1d9e6c"/>
+        <path d="M149 104 C175 104 190 89 192 68 C168 68 151 81 149 104Z" fill="#2fbf82"/>
+        <path d="M146 90 C137 66 141 49 150 38 C161 51 161 72 146 90Z" fill="#15935f"/>
+        <g id="o2Bubbles" font-family="Cairo,sans-serif" font-weight="800" font-size="12"></g>
+      </svg>
+    </div>
+    <label for="sunRange" style="font-weight:800;font-size:14px">قوة ضوء الشمس:</label>
+    <input type="range" id="sunRange" min="0" max="100" value="0" aria-label="قوة ضوء الشمس">
+    <div class="bar-row"><span class="lbl">🍞 الغذاء</span><div class="bar food"><i id="foodBar"></i></div><span class="bar-val" id="foodVal">٠٪</span></div>
+    <div class="bar-row"><span class="lbl">🫧 الأكسجين</span><div class="bar oxy"><i id="oxyBar"></i></div><span class="bar-val" id="oxyVal">٠٪</span></div>
+    <div class="feedback" id="sunFb">دلوقتي ضلمة 🌙 النبات مش قادر يعمل بناء ضوئي. حرّك المؤشر وطلّع الشمس!</div>
+    <button class="voice" data-voice="٣"><span class="ic">▶</span><span>اسمع شرح ميس أمل — الجزء ٣<small>اضغط واسمع الشرح بصوت ميس أمل</small></span></button>
+    <div class="pagenum">٦</div>
+  </article>
+</section>
+
+<!-- ===== الفتحة 4: مقارنة + تبادل الغازات ===== -->
+<section class="spread" data-title="المقارنة وتبادل الغازات">
+  <article class="page right">
+    <span class="kicker">نقارن بين العمليتين</span>
+    <h2>التنفس × البناء الضوئي</h2>
+    <table>
+      <tr><th></th><th>التنفس</th><th>البناء الضوئي</th></tr>
+      <tr><td>بيحصل فين؟</td><td>كل الكائنات الحية (إنسان ونبات وحيوان)</td><td>النباتات الخضراء بس</td></tr>
+      <tr><td>إمتى؟</td><td>ليل ونهار، طول الوقت</td><td>في ضوء الشمس بس</td></tr>
+      <tr><td>بياخد</td><td>أكسجين + غذاء</td><td>ثاني أكسيد الكربون + ماء + ضوء</td></tr>
+      <tr><td>بيطلّع</td><td>ثاني أكسيد الكربون</td><td>غذاء (نشا) + أكسجين</td></tr>
+      <tr><td>الطاقة</td><td>بيطلّع الطاقة من الغذاء</td><td>بيخزّن طاقة الشمس في الغذاء</td></tr>
+    </table>
+    <div class="callout warm"><b>لاحظ:</b> اللي بيطلّعه التنفس (ثاني أكسيد الكربون) هو اللي بيحتاجه البناء الضوئي، واللي بيطلّعه البناء الضوئي (الأكسجين والغذاء) هو اللي بيحتاجه التنفس!</div>
+    <div class="pagenum">٧</div>
+  </article>
+  <article class="page left">
+    <h2>جرّب بنفسك: تبادل الغازات 🔄</h2>
+    <div class="controls">
+      <button id="btnDay" class="sunb sel">☀️ بالنهار</button>
+      <button id="btnNight" class="nightb">🌙 بالليل</button>
+    </div>
+    <div class="scene">
+      <svg viewBox="0 0 300 190" role="img" aria-label="تبادل الغازات بين الإنسان والنبات">
+        <rect id="exSky" width="300" height="190" fill="#cdeffb"/>
+        <g id="exSun"><circle cx="272" cy="30" r="17" fill="#ffb020"/><circle cx="272" cy="30" r="25" fill="#ffb020" opacity=".3"/></g>
+        <g id="exMoon" opacity="0"><path d="M266 14 a15 15 0 1 0 10 26 a12 12 0 1 1 -10 -26Z" fill="#f5eeda"/>
+          <circle cx="40" cy="24" r="2.2" fill="#fff"/><circle cx="120" cy="16" r="1.8" fill="#fff"/><circle cx="210" cy="22" r="2" fill="#fff"/></g>
+        <rect y="158" width="300" height="32" fill="#7cc98f"/>
+        <!-- plant right (RTL first) -->
+        <path d="M62 160 C62 132 61 118 57 104" stroke="#0e6b4a" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M60 128 C36 128 22 114 20 94 C44 94 58 107 60 128Z" fill="#1d9e6c"/>
+        <path d="M61 116 C85 116 99 102 101 82 C77 82 63 95 61 116Z" fill="#2fbf82"/>
+        <text x="60" y="182" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="13" fill="#0e6b4a">النبات</text>
+        <!-- human left -->
+        <circle cx="238" cy="92" r="16" fill="#f2c49b"/>
+        <path d="M222 90 a16 16 0 0 1 32 0 l0 -5 a16 11 0 0 0 -32 0Z" fill="#4a3220"/>
+        <path d="M220 160 L224 114 Q238 106 252 114 L256 160Z" fill="#2aa9e0"/>
+        <text x="238" y="182" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="13" fill="#0b5c7a">الإنسان</text>
+        <g id="exBubbles" font-family="Cairo,sans-serif" font-weight="800" font-size="12"></g>
+      </svg>
+    </div>
+    <div class="feedback" id="exFb"></div>
+    <button class="voice" data-voice="٤"><span class="ic">▶</span><span>اسمع شرح ميس أمل — الجزء ٤<small>اضغط واسمع الشرح بصوت ميس أمل</small></span></button>
+    <div class="pagenum">٨</div>
+  </article>
+</section>
+
+<!-- ===== الفتحة 5: النبات نهار/ليل + خلاصة ===== -->
+<section class="spread" data-title="النبات بالنهار وبالليل">
+  <article class="page right">
+    <span class="kicker">سؤال مهم</span>
+    <h2>النبات بيتنفس إمتى؟ 🤔</h2>
+    <p>ناس كتير بتفتكر إن النبات بالنهار بيعمل بناء ضوئي بس، وبالليل بيتنفس بس. <b>ده مش صح!</b></p>
+    <ul>
+      <li>☀️ <b>بالنهار:</b> النبات بيعمل العمليتين مع بعض: بناء ضوئي <b>و</b>تنفس. بس البناء الضوئي أقوى، فبيطلّع أكسجين أكتر ما بيستهلك.</li>
+      <li>🌙 <b>بالليل:</b> مفيش ضوء، فالبناء الضوئي بيقف، لكن التنفس بيكمّل: النبات بياخد أكسجين ويطلّع ثاني أكسيد الكربون.</li>
+    </ul>
+    <div class="callout"><b>ليه النبات لازم يتنفس طول الوقت؟</b> عشان يطلّع الطاقة من الغذاء اللي صنعه، ويقدر يعيش وينمو ليل ونهار.</div>
+    <p>وإذا اتحرم النبات من ضوء الشمس أيام كتير، مش هيقدر يصنع غذاءه، فيضعف ويدبل وممكن يموت.</p>
+    <div class="pagenum">٩</div>
+  </article>
+  <article class="page left">
+    <h2>الخلاصة في صورة واحدة 🎯</h2>
+    <div class="scene">
+      <svg viewBox="0 0 300 200" role="img" aria-label="دورة تبادل الغازات">
+        <rect width="300" height="200" fill="#fdf6e0"/>
+        <circle cx="52" cy="36" r="19" fill="#ffb020"/><circle cx="52" cy="36" r="27" fill="#ffb020" opacity=".3"/>
+        <path d="M84 168 C84 140 83 126 79 112" stroke="#0e6b4a" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M82 136 C58 136 44 122 42 102 C66 102 80 115 82 136Z" fill="#1d9e6c"/>
+        <path d="M83 124 C107 124 121 110 123 90 C99 90 85 103 83 124Z" fill="#2fbf82"/>
+        <text x="82" y="190" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="13" fill="#0e6b4a">بناء ضوئي ☀️</text>
+        <circle cx="222" cy="96" r="16" fill="#f2c49b"/>
+        <path d="M206 94 a16 16 0 0 1 32 0 l0 -5 a16 11 0 0 0 -32 0Z" fill="#4a3220"/>
+        <path d="M204 168 L208 118 Q222 110 236 118 L240 168Z" fill="#2aa9e0"/>
+        <text x="222" y="190" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="13" fill="#0b5c7a">تنفس 🫁</text>
+        <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#2aa9e0"/></marker>
+        <marker id="ah2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#e2703a"/></marker></defs>
+        <path d="M118 84 Q155 58 196 80" stroke="#2aa9e0" stroke-width="3.5" fill="none" marker-end="url(#ah)"/>
+        <path d="M196 140 Q155 166 118 144" stroke="#e2703a" stroke-width="3.5" fill="none" marker-end="url(#ah2)"/>
+        <g font-family="Cairo,sans-serif" font-weight="800" font-size="13">
+          <text x="152" y="56" text-anchor="middle" fill="#0b7ea8">أكسجين + غذاء</text>
+          <text x="152" y="180" text-anchor="middle" fill="#c2531f">ثاني أكسيد الكربون</text>
+        </g>
+      </svg>
+    </div>
+    <ul>
+      <li><b>البناء الضوئي</b> بيخزّن طاقة الشمس في الغذاء ويطلّع الأكسجين.</li>
+      <li><b>التنفس</b> بيطلّع الطاقة من الغذاء ويطلّع ثاني أكسيد الكربون.</li>
+      <li>العمليتين بيكمّلوا بعض وبيحافظوا على توازن الغازات في الهواء.</li>
+    </ul>
+    <div class="callout warm"><b>جاهز للتدريب؟</b> اقلب الصفحة وحل ١٠ أسئلة، وكل إجابة هتتصحح في وقتها 💪</div>
+    <button class="voice" data-voice="٥"><span class="ic">▶</span><span>اسمع شرح ميس أمل — الجزء ٥<small>اضغط واسمع الشرح بصوت ميس أمل</small></span></button>
+    <div class="pagenum">١٠</div>
+  </article>
+</section>
+
+<!-- ===== الفتحة 6: أسئلة التدريب ===== -->
+<section class="spread" data-title="أسئلة التدريب">
+  <article class="page right">
+    <span class="kicker">تدريب</span>
+    <h2>أسئلة التدريب ✏️</h2>
+    <p>اختار الإجابة الصح، وهتعرف نتيجتك على طول. الأسئلة من كتاب التقييمات.</p>
+    <div id="quizRight"></div>
+    <div class="pagenum">١١</div>
+  </article>
+  <article class="page left">
+    <div id="quizLeft"></div>
+    <div class="score" id="scoreBox">
+      <div>نتيجتك</div>
+      <div class="big" id="scoreBig">٠ / ١٠</div>
+      <div id="scoreMsg">لسه ما جاوبتش… يلا ابدأ يا بطل 💪</div>
+      <button id="btnRetry" style="display:none">العب تاني 🔁</button>
+    </div>
+    <button class="voice" data-voice="٦"><span class="ic">▶</span><span>اسمع شرح ميس أمل — الجزء ٦<small>اضغط واسمع الشرح بصوت ميس أمل</small></span></button>
+    <div class="byline"><div class="name" style="font-size:16px">ميس أمل عيد</div>
+    <div class="series">سلسلة ميس أمل التعليمية · بالتوفيق يا أبطال سنة ستة 🌟</div></div>
+    <div class="pagenum">١٢</div>
+  </article>
+</section>
+
+</div></main>
+
+<nav class="nav">
+  <button class="arrow" id="btnPrev">→ السابق</button>
+  <div>
+    <div class="dots" id="dots"></div>
+    <div class="spread-label" id="spreadLabel"></div>
+  </div>
+  <button class="arrow" id="btnNext">التالي ←</button>
+</nav>
+
+<script>
+var spreads=[].slice.call(document.querySelectorAll('.spread'));
+var cur=0;
+var dotsBox=document.getElementById('dots');
+spreads.forEach(function(s,i){
+  var b=document.createElement('button');
+  b.setAttribute('aria-label','الفتحة '+(i+1)+': '+s.dataset.title);
+  b.innerHTML='<i></i>';
+  b.onclick=function(){go(i)};
+  dotsBox.appendChild(b);
+});
+function go(i){
+  cur=Math.max(0,Math.min(spreads.length-1,i));
+  spreads.forEach(function(s,j){s.classList.toggle('on',j===cur)});
+  [].slice.call(dotsBox.children).forEach(function(d,j){d.classList.toggle('on',j===cur)});
+  document.getElementById('btnPrev').disabled=(cur===0);
+  document.getElementById('btnNext').disabled=(cur===spreads.length-1);
+  document.getElementById('spreadLabel').textContent='الفتحة '+(cur+1)+' من '+spreads.length+' · '+spreads[cur].dataset.title;
+  spreads[cur].querySelectorAll('.page').forEach(function(p){p.scrollTop=0});
+}
+document.getElementById('btnPrev').onclick=function(){go(cur-1)};
+document.getElementById('btnNext').onclick=function(){go(cur+1)};
+var tx=null;
+document.getElementById('book').addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+document.getElementById('book').addEventListener('touchend',function(e){
+  if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;
+  if(Math.abs(dx)>70){go(cur+(dx>0?-1:1))}
+},{passive:true});
+
+/* voice: teacher recordings, base64 txt on GitHub */
+var audioCache={},curAudio=null,curBtn=null;
+function loadAudio(n){
+  if(audioCache[n])return Promise.resolve(audioCache[n]);
+  return fetch('book-breath-audio/part'+n+'.txt').then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(b64){
+    var bin=atob(b64.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
+    for(var k=0;k<bin.length;k++)bytes[k]=bin.charCodeAt(k);
+    var url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));audioCache[n]=url;return url;
+  });
+}
+function stopVoice(){
+  if(curAudio){curAudio.pause();curAudio.currentTime=0;curAudio=null;}
+  if(curBtn){var ic=curBtn.querySelector('.ic');if(ic)ic.textContent='▶';var sm=curBtn.querySelector('small');if(sm)sm.textContent='اضغط واسمع الشرح بصوت ميس أمل';curBtn=null;}
+}
+var arDigits={'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6};
+document.querySelectorAll('[data-voice]').forEach(function(b){
+  b.onclick=function(){
+    if(curBtn===b&&curAudio&&!curAudio.paused){stopVoice();return;}
+    stopVoice();
+    var n=arDigits[b.getAttribute('data-voice')]||1;
+    var a=new Audio();a.preload='auto';curAudio=a;curBtn=b;
+    var ic=b.querySelector('.ic');if(ic)ic.textContent='⏸';
+    var sm=b.querySelector('small');if(sm)sm.textContent='بيشتغل دلوقتي… اضغط تاني للإيقاف';
+    loadAudio(n).then(function(url){if(curAudio===a){a.src=url;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){if(curAudio===a)stopVoice();});}}).catch(function(){if(curAudio===a){stopVoice();if(sm)sm.textContent='الصوت مش متاح دلوقتي، جرب تاني';}});
+    a.addEventListener('ended',function(){if(curAudio===a)stopVoice();});
+  };
+});
+
+/* ---- breathing sim ---- */
+var lungs=document.getElementById('lungs'),bBub=document.getElementById('breathBubbles'),
+    bLbl=document.getElementById('breathLabel'),bFb=document.getElementById('breathFb');
+function bubble(x,y,r,txt,fill,stroke,tc){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>'+
+         '<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="'+tc+'">'+txt+'</text>';
+}
+document.getElementById('btnInhale').onclick=function(){
+  lungs.style.transform='scale(1.14)';
+  bBub.innerHTML=bubble(52,60,16,'O₂','#bfe9fb','#2aa9e0','#0b7ea8')+bubble(248,60,16,'O₂','#bfe9fb','#2aa9e0','#0b7ea8')+
+    '<path d="M66 72 Q92 96 100 118 M234 72 Q208 96 200 118" stroke="#2aa9e0" stroke-width="3" fill="none" stroke-dasharray="5 4"/>';
+  bLbl.textContent='شهيق: الرئتين بتتمدد والهواء بيدخل';
+  bFb.innerHTML='<b>شهيق 🌬️</b> القفص الصدري بيوسع والرئتين بتتمدد، والهواء الغني <b>بالأكسجين</b> بيدخل، والأكسجين بيعدّي من الحويصلات الهوائية للدم.';
+};
+document.getElementById('btnExhale').onclick=function(){
+  lungs.style.transform='scale(.9)';
+  bBub.innerHTML=bubble(52,60,18,'CO₂','#ffe3d3','#e2703a','#c2531f')+bubble(248,60,18,'CO₂','#ffe3d3','#e2703a','#c2531f')+
+    '<path d="M100 118 Q92 96 70 74 M200 118 Q208 96 230 74" stroke="#e2703a" stroke-width="3" fill="none" stroke-dasharray="5 4"/>';
+  bLbl.textContent='زفير: الرئتين بتصغر والهواء بيخرج';
+  bFb.innerHTML='<b>زفير 💨</b> الهواء اللي بيخرج محمّل <b>بثاني أكسيد الكربون</b> اللي جه من الدم، وعشان كده هواء الزفير بيعكّر ماء الجير.';
+};
+
+/* ---- sun slider ---- */
+var sunRange=document.getElementById('sunRange');
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function mix(c1,c2,t){return 'rgb('+c1.map(function(v,i){return Math.round(v+(c2[i]-v)*t)}).join(',')+')'}
+function sunUpdate(){
+  var v=+sunRange.value,t=v/100;
+  document.getElementById('skyRect').setAttribute('fill',mix([28,42,82],[170,228,250],t));
+  document.getElementById('sunG').setAttribute('opacity',t);
+  document.getElementById('starsG').setAttribute('opacity',1-t);
+  document.getElementById('foodBar').style.width=v+'%';
+  document.getElementById('oxyBar').style.width=v+'%';
+  document.getElementById('foodVal').textContent=ar(v)+'٪';
+  document.getElementById('oxyVal').textContent=ar(v)+'٪';
+  var n=Math.round(t*6),s='';
+  for(var i=0;i<n;i++){
+    var x=96+(i%3)*52+(i>2?22:0),y=64-Math.floor(i/3)*34;
+    s+=bubble(x,y,14,'O₂','#dff6ff','#2aa9e0','#0b7ea8');
+  }
+  document.getElementById('o2Bubbles').innerHTML=s;
+  var fb=document.getElementById('sunFb');
+  if(v===0)fb.innerHTML='دلوقتي ضلمة 🌙 مفيش ضوء، فمفيش بناء ضوئي، ومفيش غذاء ولا أكسجين بيطلعوا. حرّك المؤشر وطلّع الشمس!';
+  else if(v<45)fb.innerHTML='<b>ضوء ضعيف 🌤️</b> البناء الضوئي شغال على خفيف، فالغذاء والأكسجين بيطلعوا بكميات صغيرة.';
+  else if(v<85)fb.innerHTML='<b>شمس حلوة ☀️</b> كل ما الضوء يزيد، النبات يصنع غذاء أكتر ويطلّع أكسجين أكتر.';
+  else fb.innerHTML='<b>شمس قوية 🌞</b> البناء الضوئي في أقصى سرعته: غذاء كتير وأكسجين كتير بيطلعوا من الورقة!';
+}
+sunRange.addEventListener('input',sunUpdate);sunUpdate();
+
+/* ---- gas exchange day/night ---- */
+var exBub=document.getElementById('exBubbles'),exFb=document.getElementById('exFb');
+function exchange(day){
+  document.getElementById('btnDay').classList.toggle('sel',day);
+  document.getElementById('btnNight').classList.toggle('sel',!day);
+  document.getElementById('exSky').setAttribute('fill',day?'#cdeffb':'#232f57');
+  document.getElementById('exSun').setAttribute('opacity',day?1:0);
+  document.getElementById('exMoon').setAttribute('opacity',day?0:1);
+  var s='';
+  if(day){
+    s+=bubble(112,66,16,'O₂','#dff6ff','#2aa9e0','#0b7ea8');
+    s+='<path d="M128 66 Q160 52 196 76" stroke="#2aa9e0" stroke-width="3" fill="none" stroke-dasharray="5 4"/>';
+    s+=bubble(192,124,18,'CO₂','#ffe3d3','#e2703a','#c2531f');
+    s+='<path d="M174 124 Q140 140 104 122" stroke="#e2703a" stroke-width="3" fill="none" stroke-dasharray="5 4"/>';
+    exFb.innerHTML='<b>بالنهار ☀️</b> النبات بيعمل بناء ضوئي وبيطلّع <b>أكسجين</b> الإنسان بيتنفسه، والإنسان بيطلّع <b>ثاني أكسيد الكربون</b> النبات بيستخدمه في صنع غذاءه.';
+  }else{
+    s+=bubble(112,66,16,'O₂','#dff6ff','#2aa9e0','#0b7ea8');
+    s+='<path d="M196 76 Q160 52 128 66" stroke="#2aa9e0" stroke-width="3" fill="none" stroke-dasharray="5 4"/>';
+    s+=bubble(112,124,18,'CO₂','#ffe3d3','#e2703a','#c2531f');
+    s+='<path d="M130 124 Q162 140 196 122" stroke="#e2703a" stroke-width="3" fill="none" stroke-dasharray="5 4"/>';
+    exFb.innerHTML='<b>بالليل 🌙</b> البناء الضوئي واقف عشان مفيش ضوء، لكن النبات <b>بيتنفس</b> زي الإنسان: بياخد أكسجين ويطلّع ثاني أكسيد الكربون.';
+  }
+  exBub.innerHTML=s;
+}
+document.getElementById('btnDay').onclick=function(){exchange(true)};
+document.getElementById('btnNight').onclick=function(){exchange(false)};
+exchange(true);
+
+/* ---- quiz ---- */
+var QUIZ=[
+ {q:'علل: يتعكر ماء الجير عند تمرير هواء الزفير فيه.',src:'كتاب التقييمات ص ٩',
+  o:['لأن هواء الزفير فيه أكسجين كتير','لأن هواء الزفير فيه نسبة كبيرة من ثاني أكسيد الكربون','لأن هواء الزفير بارد','لأن ماء الجير بيتبخر'],a:1,
+  why:'ثاني أكسيد الكربون هو اللي بيعكّر ماء الجير، وهواء الزفير غني بيه.'},
+ {q:'علل: تحتاج الكائنات الحية إلى الأكسجين.',src:'كتاب التقييمات ص ٩',
+  o:['عشان تطلق الطاقة من الغذاء وتعيش وتتحرك','عشان تصنع غذاءها بنفسها','عشان تغيّر لونها','عشان تنام كويس'],a:0,
+  why:'الأكسجين بيحرّر الطاقة المخزنة في الغذاء، ودي الطاقة اللي الجسم محتاجها.'},
+ {q:'علل: يحدث تبادل الغازات في الحويصلات الهوائية.',src:'كتاب التقييمات ص ٩',
+  o:['لأن جدرانها سميكة وقوية','لأنها بعيدة عن الدم','لأن جدرانها رقيقة وحواليها أوعية دموية','لأنها مليانة ماء'],a:2,
+  why:'الجدران الرقيقة والأوعية الدموية بتخلي الأكسجين يعدّي للدم وثاني أكسيد الكربون يخرج منه.'},
+ {q:'ماذا يحدث إذا حُرم النبات من ضوء الشمس عدة أيام؟',src:'كتاب التقييمات ص ٣١',
+  o:['هيصنع غذاء أكتر','مش هيقدر يعمل بناء ضوئي ولا يصنع غذاءه، فيضعف ويدبل','هيتنفس أسرع وينمو أكتر','مش هيحصل أي حاجة'],a:1,
+  why:'البناء الضوئي محتاج ضوء، ومن غير غذاء النبات بيضعف ويدبل وممكن يموت.'},
+ {q:'لماذا تنخفض نسبة ثاني أكسيد الكربون داخل الكيس في ضوء الشمس؟',src:'كتاب التقييمات ص ٣١',
+  o:['لأن النبات بيمتصه وبيستخدمه في البناء الضوئي لصنع الغذاء','لأنه بيتحول لأكسجين لوحده','لأنه بيتسرب من الكيس','لأن الشمس بتحرقه'],a:0,
+  why:'النبات بياخد ثاني أكسيد الكربون من الهواء اللي حواليه عشان يصنع غذاءه.'},
+ {q:'فسر: استمرار النباتات في التنفس أثناء النهار.',src:'كتاب التقييمات ص ٣٠',
+  o:['لأن النبات بينام بالنهار','لأن التنفس بيحصل في الضوء بس','لأن النبات محتاج يطلق الطاقة من الغذاء طول الوقت عشان يعيش وينمو','لأن البناء الضوئي بيوقف بالنهار'],a:2,
+  why:'التنفس بيحصل ليل ونهار، حتى والنبات بيعمل بناء ضوئي بالنهار.'},
+ {q:'لماذا تحوّل لون ورقة النبات إلى الأزرق الداكن بعد إضافة اليود؟',src:'كتاب التقييمات ص ٣٠',
+  o:['لأن الورقة فيها ماء كتير','لأن الورقة فيها نشا تكوّن من البناء الضوئي، واليود بيتلون بالأزرق الداكن مع النشا','لأن اليود لونه أزرق أصلًا','لأن الورقة اتحرقت'],a:1,
+  why:'الأزرق الداكن دليل على وجود النشا، يعني الورقة صنعت غذاء بالبناء الضوئي.'},
+ {q:'البناء الضوئي بيحصل إمتى؟',src:'سؤال العلاقة بين العمليتين',
+  o:['بالليل بس','في ضوء الشمس بس','ليل ونهار زي التنفس','في الضلمة والماء'],a:1,
+  why:'من غير ضوء الشمس مفيش بناء ضوئي، عشان كده بيقف بالليل.'},
+ {q:'التنفس عند النبات بيحصل إمتى؟',src:'سؤال العلاقة بين العمليتين',
+  o:['بالنهار بس','بالليل بس','ليلًا ونهارًا طول الوقت','لما يكون عطشان بس'],a:2,
+  why:'النبات بيتنفس طول الوقت عشان يطلّع الطاقة من غذاءه، بالنهار وبالليل.'},
+ {q:'إيه العلاقة بين البناء الضوئي والتنفس؟',src:'سؤال العلاقة بين العمليتين',
+  o:['مالهمش علاقة ببعض','البناء الضوئي بيخزّن الطاقة في الغذاء ويطلّع الأكسجين، والتنفس بيطلق الطاقة ويطلّع ثاني أكسيد الكربون، فبيتبادلوا الغازات','الاتنين بيطلّعوا أكسجين','الاتنين بيحتاجوا ضوء الشمس'],a:1,
+  why:'كل عملية بتطلّع اللي التانية محتاجاه، وعشان كده هما مرتبطين وبيكمّلوا بعض.'}
+];
+var answered=0,correct=0;
+function buildQuiz(){
+  answered=0;correct=0;
+  var R=document.getElementById('quizRight'),L=document.getElementById('quizLeft');
+  R.innerHTML='';L.innerHTML='';
+  QUIZ.forEach(function(item,i){
+    var d=document.createElement('div');d.className='q';
+    var html='<p class="qt">'+ar(i+1)+'. '+item.q+'</p><div class="src">'+item.src+'</div><div class="opts">';
+    item.o.forEach(function(opt,j){html+='<button data-j="'+j+'">'+opt+'</button>'});
+    html+='</div><div class="why"></div>';
+    d.innerHTML=html;
+    d.querySelectorAll('.opts button').forEach(function(btn){
+      btn.onclick=function(){
+        if(d.classList.contains('done'))return;
+        d.classList.add('done');answered++;
+        var j=+btn.dataset.j,ok=(j===item.a);
+        if(ok)correct++;
+        d.querySelectorAll('.opts button').forEach(function(b2){
+          b2.disabled=true;
+          if(+b2.dataset.j===item.a)b2.classList.add('right');
+          else if(b2===btn)b2.classList.add('wrong');
+        });
+        d.querySelector('.why').innerHTML=(ok?'✅ إجابة صح! برافو يا بطل. ':'❌ مش دي الإجابة الصح. ')+item.why;
+        updateScore();
+      };
+    });
+    (i<5?R:L).appendChild(d);
+  });
+  updateScore();
+}
+function updateScore(){
+  document.getElementById('scoreBig').textContent=ar(correct)+' / '+ar(QUIZ.length);
+  var msg=document.getElementById('scoreMsg'),retry=document.getElementById('btnRetry');
+  if(answered===0){msg.textContent='لسه ما جاوبتش… يلا ابدأ يا بطل 💪';retry.style.display='none'}
+  else if(answered<QUIZ.length){msg.textContent='جاوبت على '+ar(answered)+' من '+ar(QUIZ.length)+'… كمّل يا بطل!';retry.style.display='none'}
+  else{
+    retry.style.display='inline-block';
+    msg.textContent=correct===10?'🏆 علامة كاملة! انت بطل التنفس والبناء الضوئي!':
+      correct>=8?'🌟 ممتاز يا بطل! راجع اللي غلطت فيه وهتبقى تمام.':
+      correct>=5?'👍 كويس! ارجع اقرأ الكتاب وحاول تاني.':
+      '💪 ما تستسلمش! اقرأ الشرح تاني والعب من جديد.';
+  }
+}
+document.getElementById('btnRetry').onclick=buildQuiz;
+buildQuiz();
+/* visible hint when a page continues below the fold */
+document.querySelectorAll('.page').forEach(function(p){
+  var h=document.createElement('div');h.className='scrollhint';h.textContent='كمّل لتحت ↓';
+  p.insertBefore(h,p.querySelector('.pagenum'));
+  p.addEventListener('scroll',function(){updateHints()},{passive:true});
+});
+function updateHints(){
+  document.querySelectorAll('.spread.on .page').forEach(function(p){
+    var h=p.querySelector('.scrollhint');if(!h)return;
+    var more=p.scrollHeight-p.clientHeight-p.scrollTop>24;
+    h.classList.toggle('show',more);
+  });
+}
+var _go=go;go=function(i){_go(i);requestAnimationFrame(updateHints)};
+window.addEventListener('resize',updateHints);
+go(0);
+</script>
+</body>
+</html>
